@@ -348,6 +348,7 @@ html[data-l2k-quieto] .rv{opacity:1;transform:none;filter:none;transition:none}
 .d-tag--publico i{background:var(--rojo);box-shadow:0 0 0 1px rgba(255,42,31,.25),0 0 6px rgba(255,42,31,.55);animation:respira 4.2s var(--curva) infinite}
 .d-tag--preliminar i{box-shadow:0 0 0 1.5px var(--blanco) inset}
 .d-tag--taller i{background:#5A5A5A}
+.d-tag--privado i{box-shadow:0 0 0 1.5px #8A8A8A inset}
 @keyframes respira{0%,100%{opacity:1}50%{opacity:.45}}
 html[data-l2k-quieto] .d-tag i{animation:none}
 .d-fecha{display:block;margin-top:14px}
@@ -516,6 +517,179 @@ html[data-l2k-quieto] .firma-nombre path,html[data-l2k-quieto] .firma-pie path{s
   .tirador{visibility:hidden;height:14px}
   .hoja-cab{padding:10px 24px 18px}.hoja-cuerpo{padding:0 20px 16px}.hoja-pie{padding:12px 20px 20px}
 }
+/* ── árbol de proyectos: el padre en grande y sus ramas colgando de una traza (#2165) ── */
+.d-acc{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;margin-top:24px}
+.d-acc .d-enlace{margin-top:0}
+.d-ficha{display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 18px 0 22px;border-radius:999px;background:var(--blanco);color:#000;text-decoration:none;font:600 16px/1 var(--sans);transition:transform .3s var(--curva),background .3s}
+.d-ficha:hover{background:#fff}.d-ficha:active{transform:scale(.97)}
+.d-ficha-ico{width:16px;height:16px;position:relative;flex:none}
+.d-ficha-ico::before,.d-ficha-ico::after{content:"";position:absolute;left:1px;right:1px;top:7px;height:2px;border-radius:1px;background:currentColor}
+.d-ficha-ico::after{transform:rotate(90deg);transition:transform .3s var(--curva)}
+.d-ficha:hover .d-ficha-ico::after{transform:rotate(180deg)}
+.d-abre{text-decoration:none}
+.d-abre:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:#555}
+a.bandeja{display:block;cursor:pointer}
+.superficie.pixel img{image-rendering:pixelated}
+.superficie.pixel::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;z-index:3;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.78))}
+.superficie.pixel .pie-foto{color:#DADAD6}
+.arbol{--sg:30px;--yh:64px;--traza:#3A3A3A;position:relative}
+.raiz{display:flex;align-items:center;gap:12px;height:16px;margin-top:48px;position:relative}
+.raiz::after{content:"";position:absolute;left:5px;top:12px;bottom:-1px;width:2px;background:var(--traza)}
+.via{position:relative;display:block;width:12px;height:12px;border-radius:50%;background:#000;box-shadow:0 0 0 2px #5A5A5A inset;flex:none;z-index:1}
+.via::after{content:"";position:absolute;inset:4px;border-radius:50%;background:#5A5A5A}
+.via--raiz{background:var(--rojo);box-shadow:0 0 0 1px rgba(255,42,31,.3),0 0 10px rgba(255,42,31,.55);animation:respira 4.2s var(--curva) infinite}
+.via--raiz::after{background:#FF8A80;inset:4px}
+html[data-l2k-quieto] .via--raiz{animation:none}
+.ramas{list-style:none;margin:0;padding:0 0 0 var(--sg);position:relative}
+.rama{position:relative}
+.rama:not(:last-child){padding-bottom:48px}
+.rama::before{content:"";position:absolute;left:calc(5px - var(--sg));top:0;width:calc(var(--sg) - 19px);height:var(--yh);
+  border-left:2px solid var(--traza);border-bottom:2px solid var(--traza);border-bottom-left-radius:14px;transition:border-color .4s var(--curva),filter .4s}
+.rama:not(:last-child)::after{content:"";position:absolute;left:calc(5px - var(--sg));top:0;bottom:0;width:2px;background:var(--traza)}
+.rama > .via{position:absolute;left:-14px;top:calc(var(--yh) - 5px)}
+.rama.viva::before,.rama:hover::before,.rama:focus-within::before{border-color:var(--rojo);filter:drop-shadow(0 0 4px rgba(255,42,31,.55))}
+.rama.viva > .via,.rama:hover > .via,.rama:focus-within > .via{box-shadow:0 0 0 2px var(--rojo) inset}
+.rama.viva > .via::after,.rama:hover > .via::after,.rama:focus-within > .via::after{background:var(--rojo)}
+/* la traza se dibuja al entrar y un pulso rojo baja una vez por el tronco */
+.arbol .rama::before,.arbol .rama::after,.arbol .raiz::after{clip-path:inset(0 0 100% 0);transition:clip-path .7s var(--curva),border-color .4s var(--curva),filter .4s;transition-delay:calc(.25s + var(--k,0) * .35s),0s,0s}
+.arbol.on .rama::before,.arbol.on .rama::after,.arbol.on .raiz::after{clip-path:inset(0 0 0 0)}
+.rama:nth-child(2){--k:1}.rama:nth-child(3){--k:2}.rama:nth-child(4){--k:3}
+.pulso{position:absolute;left:2px;top:0;width:8px;height:8px;border-radius:50%;background:var(--rojo);box-shadow:0 0 10px 2px rgba(255,42,31,.6);opacity:0;pointer-events:none;z-index:2}
+.arbol.on .pulso{animation:pulso 1.9s .5s var(--curva) both}
+@keyframes pulso{0%{opacity:0;top:0}12%{opacity:1}85%{opacity:1}100%{opacity:0;top:var(--fin,100%)}}
+html[data-l2k-quieto] .arbol .rama::before,html[data-l2k-quieto] .arbol .rama::after,html[data-l2k-quieto] .arbol .raiz::after{clip-path:none;transition:none}
+html[data-l2k-quieto] .pulso{display:none}
+.drop--hijo{padding-top:36px}
+.drop--hijo .d-num l2k-led{height:56px}
+.drop--hijo .d-nombre{font-size:clamp(30px,8vw,48px)}
+@media (max-width:899px){.drop--raiz > .bandeja{order:-1}.arbol .raiz{margin-top:36px}}
+@media (min-width:900px){
+  .arbol{--sg:72px;--yh:70px}
+  .raiz{margin-top:64px}
+  .drop--hijo{align-items:start;padding-top:42px;gap:48px}
+  .drop--hijo .d-num l2k-led{height:56px}
+}
+
+/* ── ficha de proyecto: panel a pantalla completa en móvil, hoja grande en escritorio ── */
+.velo-ficha{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.74);opacity:0;pointer-events:none;transition:opacity .35s var(--curva)}
+.ficha-abierta .velo-ficha{opacity:1;pointer-events:auto}
+.ficha-abierta .prisa{opacity:0;visibility:hidden;pointer-events:none}
+.ficha{position:fixed;inset:0;z-index:61;display:flex;flex-direction:column;background:#050505;transform:translateX(100%);transition:transform .46s cubic-bezier(.32,.72,0,1);will-change:transform}
+.ficha[hidden]{display:none}
+.ficha.abierta{transform:none}
+html[data-l2k-quieto] .ficha,html[data-l2k-quieto] .velo-ficha{transition:none}
+.fi-barra{flex:none;position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px;padding:0 10px 0 6px;background:#050505;box-shadow:0 1px 0 #161616}
+.fi-atras{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px 0 6px;border-radius:999px;text-decoration:none;font:600 16px/1 var(--sans);color:var(--blanco);max-width:46%;transition:background .3s}
+.fi-atras span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fi-atras:hover{background:#141414}
+.fi-atras svg,.fi-gb svg{width:20px;height:20px;flex:none}.fi-atras path,.fi-gb path{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fi-barra-t{position:absolute;left:50%;top:50%;transform:translate(-50%,-30%);opacity:0;transition:opacity .3s,transform .3s var(--curva);pointer-events:none;white-space:nowrap;color:var(--blanco);max-width:40%;overflow:hidden;text-overflow:ellipsis}
+.ficha.bajada .fi-barra-t{opacity:1;transform:translate(-50%,-50%)}
+.fi-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 var(--m) calc(48px + env(safe-area-inset-bottom))}
+.fi-cab{padding:26px 0 0}
+.fi-origen{display:inline-flex;align-items:center;gap:10px;min-height:32px;text-decoration:none;color:var(--blanco)}
+.fi-origen b{font:600 15px/1.2 var(--sans)}
+a.fi-origen:hover b{text-decoration:underline;text-underline-offset:4px}
+.fi-cab .d-num{margin-top:18px}
+.fi-cab .d-num l2k-led{height:48px}
+.fi-nombre{margin:14px 0 0;font:600 clamp(42px,12vw,88px)/.95 var(--sans);letter-spacing:-.045em;overflow-wrap:anywhere}
+.fi-lema{margin:14px 0 0;max-width:32ch;font-size:19px;line-height:1.4;color:#D2D2CE}
+.fi-cifras{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;border-radius:18px;overflow:hidden;background:#1C1C1C}
+.fi-cifras li{display:grid;grid-template-rows:auto auto 1fr;gap:8px;align-content:start;padding:14px 16px 16px;background:#0A0A0A;min-width:0}
+.fi-cifras .mono{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fi-cifras .val{display:flex;align-items:flex-end;gap:4px}
+.fi-cifras l2k-led{height:34px}
+.fi-cifras small{font:500 14px/1 var(--mono);color:var(--gris);padding-bottom:3px}
+.fi-src{font-size:13.5px;line-height:1.35;color:#9A9A9A}
+.fi-galeria{margin:28px calc(-1 * var(--m)) 0}
+.fi-pista{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--m);padding:4px var(--m);scrollbar-width:none;outline-offset:-2px}
+.fi-pista::-webkit-scrollbar{display:none}
+.fi-fig{flex:0 0 86%;margin:0;scroll-snap-align:start;min-width:0}
+.fi-fig picture,.fi-pieza{display:block;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#0B0B0B;box-shadow:0 0 0 1px #1A1A1A inset}
+.fi-fig img{display:block;width:100%;height:100%;object-fit:contain}
+.fi-fig img.pixel{object-fit:cover;image-rendering:pixelated}
+.fi-pieza{display:grid;place-items:center;background:#000 radial-gradient(70% 60% at 50% 45%,#141414,#000)}
+.fi-pieza l2k-loi{height:82%;width:auto}
+.fi-piezas{position:relative;container-type:inline-size}
+.fi-piezas .lienzo{width:640px;height:480px;transform:scale(calc(100cqw / 640px))}
+.fi-piezas l2k-loi{height:auto;width:96px}
+.fi-fig figcaption{display:flex;gap:10px;align-items:baseline;margin-top:10px;font-size:14.5px;line-height:1.4;color:#BDBDB9}
+.fi-gnav{display:none}
+.fi-ramas{margin-top:36px}
+.fi-ramas-t{display:block;padding-bottom:12px;border-bottom:1px solid var(--grafito)}
+.fi-ramas ol{list-style:none;margin:0;padding:0}
+.fi-ramas a{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid #161616;text-decoration:none}
+.fi-ramas l2k-led{height:26px}
+.fr-txt{display:grid;gap:3px;min-width:0}
+.fr-txt b{font:600 19px/1.2 var(--sans);letter-spacing:-.02em}
+.fr-txt span{font-size:14.5px;line-height:1.4;color:#BDBDB9}
+.fi-ramas a:hover .via{box-shadow:0 0 0 2px var(--rojo) inset}.fi-ramas a:hover .via::after{background:var(--rojo)}
+.fi-ramas .flecha{transition:transform .3s var(--curva)}.fi-ramas a:hover .flecha{transform:translate(3px,-3px)}
+.fi-secs{margin-top:36px}
+.fi-sec{padding:28px 0;border-top:1px solid #1A1A1A}
+.fi-sec h3{display:flex;align-items:baseline;gap:12px;margin:0 0 14px;font:600 23px/1.2 var(--sans);letter-spacing:-.02em}
+.fi-cuerpo p{margin:0 0 12px;max-width:60ch;font-size:17px;line-height:1.55;color:#D2D2CE}
+.fi-cuerpo p:last-child{margin-bottom:0}
+.fi-puntos{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:16px}
+.fi-puntos li{position:relative;display:grid;gap:3px;padding-left:20px;max-width:60ch}
+.fi-puntos li::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;box-shadow:0 0 0 1.5px #777 inset}
+.fi-puntos b{font:600 17px/1.35 var(--sans)}
+.fi-puntos span{font-size:16px;line-height:1.5;color:#BDBDB9}
+/* flujo: la señal recorre la placa de un paso al siguiente; el último se queda encendido en rojo */
+.fi-flujo{list-style:none;margin:20px 0 26px;padding:0}
+.fi-flujo li{position:relative;display:grid;grid-template-columns:24px auto minmax(0,1fr);column-gap:10px;row-gap:2px;align-items:center;padding-bottom:18px}
+.fi-flujo li::before{content:"";position:absolute;left:11px;top:18px;bottom:-2px;width:2px;background:#2A2A2A}
+.fi-flujo li::after{content:"";position:absolute;left:11px;top:18px;bottom:-2px;width:2px;background:#8A8A86;transform:scaleY(0);transform-origin:top}
+.fi-flujo li:last-child::before,.fi-flujo li:last-child::after{display:none}
+.fl-led{width:14px;height:14px;margin-left:5px;border-radius:50%;background:#000;box-shadow:0 0 0 2px #4A4A4A inset;position:relative;z-index:1}
+.fi-flujo .mono{grid-column:2}
+.fi-flujo b{grid-column:3;font:600 18px/1.25 var(--sans)}
+.fi-flujo li > span:last-child{grid-column:2 / 4;font-size:15.5px;line-height:1.45;color:#BDBDB9}
+.fi-flujo.on .fl-led{animation:paso .55s calc(.2s + var(--k) * .32s) both}
+.fi-flujo.on li:last-child .fl-led{animation-name:paso-fin}
+.fi-flujo.on li::after{animation:traza .3s calc(.42s + var(--k) * .32s) var(--curva) forwards}
+@keyframes paso{0%{background:#000;box-shadow:0 0 0 2px #4A4A4A inset}45%{background:var(--rojo);box-shadow:0 0 0 2px var(--rojo) inset,0 0 12px rgba(255,42,31,.7)}100%{background:var(--blanco);box-shadow:0 0 0 2px var(--blanco) inset}}
+@keyframes paso-fin{0%{background:#000;box-shadow:0 0 0 2px #4A4A4A inset}100%{background:var(--rojo);box-shadow:0 0 0 2px var(--rojo) inset,0 0 12px rgba(255,42,31,.7)}}
+@keyframes traza{to{transform:scaleY(1)}}
+html[data-l2k-quieto] .fi-flujo .fl-led{animation:none;background:var(--blanco);box-shadow:0 0 0 2px var(--blanco) inset}
+html[data-l2k-quieto] .fi-flujo li:last-child .fl-led{background:var(--rojo);box-shadow:0 0 0 2px var(--rojo) inset,0 0 12px rgba(255,42,31,.7)}
+html[data-l2k-quieto] .fi-flujo li::after{animation:none;transform:none}
+.fi-pie{padding-top:12px}
+.fi-pie .boton{width:100%;max-width:360px}
+.fi-privado{display:flex;align-items:center;gap:10px;margin:0;padding:16px 0}
+@media (min-width:900px){
+  .ficha{inset:28px;margin:0 auto;max-width:1120px;border-radius:28px;overflow:hidden;box-shadow:0 0 0 1px #1F1F1F inset,0 1px 0 rgba(255,255,255,.08) inset,0 40px 90px rgba(0,0,0,.85);
+    transform:translateY(28px) scale(.985);opacity:0;transition:transform .5s cubic-bezier(.32,.72,0,1),opacity .3s var(--curva)}
+  .ficha.abierta{transform:none;opacity:1}
+  .fi-barra{height:64px;padding:0 16px 0 12px}
+  .fi-scroll{padding:0 56px 56px}
+  .fi-cab{padding-top:40px}
+  .fi-nombre{font-size:clamp(56px,7vw,84px);overflow-wrap:normal}
+  .fi-cifras{max-width:560px;margin-top:30px}
+  .fi-galeria{margin:40px -56px 0}
+  .fi-pista{padding:4px 56px;scroll-padding:0 56px;gap:16px}
+  .fi-fig{flex-basis:76%}
+  .fi-fig--fija picture,.fi-pieza{aspect-ratio:2/1}
+  .fi-fig:not(.fi-fig--fija) picture{aspect-ratio:auto;background:none;box-shadow:none}
+  .fi-fig:not(.fi-fig--fija) img{height:auto;max-height:min(62vh,560px);width:auto;max-width:100%;border-radius:16px}
+  .fi-pista{align-items:flex-start}
+  .fi-piezas .lienzo{width:960px;transform:scale(calc(100cqw / 960px))}
+  .fi-gnav{display:flex;justify-content:flex-end;gap:10px;padding:14px 56px 0}
+  .fi-gb{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:#1A1A1A;color:var(--blanco);cursor:pointer;transition:background .3s,opacity .3s}
+  .fi-gb:hover{background:#262626}.fi-gb:disabled{opacity:.35;cursor:default}
+  .fi-sec{display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;padding:36px 0}
+  .fi-sec h3{margin:0}
+  .fi-flujo{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 14px;margin:4px 0 30px}
+  .fi-flujo li{grid-template-columns:auto;align-content:start;row-gap:6px;padding:0}
+  .fi-flujo li::before,.fi-flujo li::after{left:20px;right:-14px;top:6px;bottom:auto;width:auto;height:2px}
+  .fi-flujo li::after{transform:scaleX(0);transform-origin:left}
+  html[data-l2k-quieto] .fi-flujo li::after{transform:none}
+  .fl-led{margin:0 0 6px}
+  .fi-flujo .mono,.fi-flujo b,.fi-flujo li > span:last-child{grid-column:1}
+  .fi-flujo b{font-size:17px}.fi-flujo li > span:last-child{font-size:14.5px}
+  @keyframes traza{to{transform:none}}
+  .fi-ramas a{padding:18px 0}
+}
 </style>
 </head>
 <body>
@@ -566,11 +740,10 @@ html[data-l2k-quieto] .firma-nombre path,html[data-l2k-quieto] .firma-pie path{s
 <!-- ── 01 drops ────────────────────────────────────────────── -->
 <section id="drops" aria-labelledby="t-drops">
   <div class="envoltura">
-    <div class="sec-cab rv"><l2k-matrix text="01" aria-hidden="true"></l2k-matrix><span class="mono">Drops · del último al primero</span></div>
-    <h2 class="titular rv" id="t-drops">Proyectos públicos</h2>
-    <p class="entrada rv">Cada uno tiene su repositorio abierto y sus cifras se pueden comprobar.</p>
-<article class="drop" id="drop-005"><div class="d-texto rv"><div class="d-num"><l2k-led value="005" aria-label="Drop 005"></l2k-led><span class="d-tag d-tag--publico"><i></i><span class="mono">Público</span></span></div><span class="mono d-fecha">Publicado el 15.12.26</span><h3 class="d-nombre">kingdom-starter</h3><p class="d-desc">Una plantilla para montar tu propio equipo de agentes de IA que investiga, construye, se revisa y aprende de sus errores.</p><ul class="d-datos"><li><span class="mono">Hecho en</span>Python 3.10+, 0 dependencias</li><li><span class="mono">Licencia</span>MIT · v0.1.0</li><li><span class="mono">Pruebas</span>119/119 en verde</li></ul><a class="d-enlace" href="https://github.com/Lio2K/kingdom-starter" rel="noopener"><span>Ver el repositorio</span><svg class="flecha" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"/></svg></a></div><div class="bandeja" data-mueve><div class="superficie"><div class="lienzo"><l2k-qc class="pz rv" passed="119" total="119" label="Tests" style="--x:30%;--y:28%;--r:-5deg;--dx:21%;--dy:36%;--dr:-5deg;--d:0.10s"></l2k-qc><l2k-inventory class="pz rv" sn="005" code="KS-0.1.0" kind="Plantilla" style="--x:52%;--y:62%;--r:2deg;--dx:65%;--dy:38%;--dr:3deg;--d:0.25s"></l2k-inventory><l2k-dymo class="pz rv" text="0 dependencias" style="--x:58%;--y:88%;--r:-2deg;--dx:46%;--dy:80%;--dr:-2deg;--d:0.40s"></l2k-dymo></div><i class="iris"></i><i class="reflejo"></i></div></div></article>
-<article class="drop al-reves" id="drop-004"><div class="d-texto rv"><div class="d-num"><l2k-led value="004" aria-label="Drop 004"></l2k-led><span class="d-tag d-tag--publico"><i></i><span class="mono">Público</span></span></div><span class="mono d-fecha">Publicado el 10.12.26</span><h3 class="d-nombre">kingdom-guard</h3><p class="d-desc">Frena los errores de los agentes de IA antes de que lleguen al repositorio.</p><ul class="d-datos"><li><span class="mono">Hecho en</span>Python, sin dependencias</li><li><span class="mono">Licencia</span>MIT · v0.1.3</li><li><span class="mono">Pruebas</span>32/32 en verde</li><li><span class="mono">Límite</span>Frena errores, no ataques</li></ul><a class="d-enlace" href="https://github.com/Lio2K/kingdom-guard" rel="noopener"><span>Ver el repositorio</span><svg class="flecha" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"/></svg></a></div><div class="bandeja rv" style="--d:.12s"><div class="superficie foto"><img src="img/drop-004.webp" alt="Render de las etiquetas de kingdom-guard: inventario v0.1.3 con código de barras, sello QC PASSED 32/32 y cinta Dymo" decoding="async" width="1100" height="762"><i class="iris"></i><i class="reflejo"></i><div class="pie-foto"><span class="mono">Render · Blender</span><span class="mono">Drop 004</span></div></div></div></article>
+    <div class="sec-cab rv"><l2k-matrix text="01" aria-hidden="true"></l2k-matrix><span class="mono">Drops · el principal y sus ramas</span></div>
+    <h2 class="titular rv" id="t-drops">Proyectos</h2>
+    <p class="entrada rv">Pincha cualquiera para abrir su ficha. Los públicos tienen el repositorio abierto y sus cifras se pueden comprobar.</p>
+<div class="arbol" data-arbol="kingdom"><article class="drop drop--raiz" id="drop-000"><div class="d-texto rv"><div class="d-num"><l2k-led value="000" aria-label="000"></l2k-led><span class="d-tag d-tag--privado"><i></i><span class="mono">Privado</span></span></div><span class="mono d-fecha">En marcha desde el 08.12.26</span><h3 class="d-nombre"><a class="d-abre" href="#kingdom">Loi&#x27;s Kingdom</a></h3><p class="d-desc">Mi sistema personal de agentes de IA: un equipo con director, roles, cola de tareas y frenos que trabaja en mis proyectos y se corrige solo.</p><ul class="d-datos"><li><span class="mono">Hecho en</span>Python, JavaScript y Claude Code</li><li><span class="mono">Equipo</span>Más de 20 roles con su ficha</li><li><span class="mono">Código</span>Privado; sus dos ramas son públicas</li></ul><div class="d-acc"><a class="d-ficha" href="#kingdom" data-abre="kingdom"><span>Ver la ficha</span><i class="d-ficha-ico" aria-hidden="true"></i></a></div></div><a class="bandeja rv" style="--d:.12s" data-mueve href="#kingdom" tabindex="-1" aria-hidden="true"><div class="superficie foto pixel"><img src="img/drop-000.png" alt="Pixel art del castillo de Loi: salas de los roles con sus mesas y agentes por los pasillos; Loi, con capa, en la sala roja" decoding="async" loading="lazy"><i class="iris"></i><i class="reflejo"></i><div class="pie-foto"><span class="mono">Pixel art · el castillo</span><span class="mono">000</span></div></div></a></article><div class="raiz rv"><i class="via via--raiz" aria-hidden="true"></i><span class="mono">De aquí nacen 2 ramas</span></div><ol class="ramas" aria-label="Ramas de Loi&#x27;s Kingdom"><li class="rama"><i class="via" aria-hidden="true"></i><article class="drop drop--hijo" id="drop-005"><div class="d-texto rv"><div class="d-num"><l2k-led value="005" aria-label="005"></l2k-led><span class="d-tag d-tag--publico"><i></i><span class="mono">Público</span></span></div><span class="mono d-fecha">Publicado el 15.12.26</span><h3 class="d-nombre"><a class="d-abre" href="#kingdom-starter">kingdom-starter</a></h3><p class="d-desc">Una plantilla para montar tu propio equipo de agentes de IA que investiga, construye, se revisa y aprende de sus errores.</p><ul class="d-datos"><li><span class="mono">Hecho en</span>Python 3.10+, 0 dependencias</li><li><span class="mono">Licencia</span>MIT · v0.1.0</li><li><span class="mono">Pruebas</span>119/119 en verde</li></ul><div class="d-acc"><a class="d-ficha" href="#kingdom-starter" data-abre="kingdom-starter"><span>Ver la ficha</span><i class="d-ficha-ico" aria-hidden="true"></i></a><a class="d-enlace" href="https://github.com/Lio2K/kingdom-starter" rel="noopener"><span>Repositorio</span><svg class="flecha" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"/></svg></a></div></div><a class="bandeja rv" style="--d:.12s" data-mueve href="#kingdom-starter" tabindex="-1" aria-hidden="true"><div class="superficie"><div class="lienzo"><l2k-qc class="pz rv" passed="119" total="119" label="Tests" style="--x:30%;--y:28%;--r:-5deg;--dx:21%;--dy:36%;--dr:-5deg;--d:0.10s"></l2k-qc><l2k-inventory class="pz rv" sn="005" code="KS-0.1.0" kind="Plantilla" style="--x:52%;--y:62%;--r:2deg;--dx:65%;--dy:38%;--dr:3deg;--d:0.25s"></l2k-inventory><l2k-dymo class="pz rv" text="0 dependencias" style="--x:58%;--y:88%;--r:-2deg;--dx:46%;--dy:80%;--dr:-2deg;--d:0.40s"></l2k-dymo></div><i class="iris"></i><i class="reflejo"></i></div></a></article></li><li class="rama"><i class="via" aria-hidden="true"></i><article class="drop drop--hijo" id="drop-004"><div class="d-texto rv"><div class="d-num"><l2k-led value="004" aria-label="004"></l2k-led><span class="d-tag d-tag--publico"><i></i><span class="mono">Público</span></span></div><span class="mono d-fecha">Publicado el 10.12.26</span><h3 class="d-nombre"><a class="d-abre" href="#kingdom-guard">kingdom-guard</a></h3><p class="d-desc">Frena los errores de los agentes de IA antes de que lleguen al repositorio.</p><ul class="d-datos"><li><span class="mono">Hecho en</span>Python, sin dependencias</li><li><span class="mono">Licencia</span>MIT · v0.1.3</li><li><span class="mono">Pruebas</span>32/32 en verde</li><li><span class="mono">Límite</span>Frena errores, no ataques</li></ul><div class="d-acc"><a class="d-ficha" href="#kingdom-guard" data-abre="kingdom-guard"><span>Ver la ficha</span><i class="d-ficha-ico" aria-hidden="true"></i></a><a class="d-enlace" href="https://github.com/Lio2K/kingdom-guard" rel="noopener"><span>Repositorio</span><svg class="flecha" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"/></svg></a></div></div><a class="bandeja rv" style="--d:.12s" data-mueve href="#kingdom-guard" tabindex="-1" aria-hidden="true"><div class="superficie foto"><img src="img/drop-004.webp" alt="Render de las etiquetas de kingdom-guard: inventario v0.1.3 con código de barras, sello QC PASSED 32/32 y cinta Dymo" decoding="async" loading="lazy"><i class="iris"></i><i class="reflejo"></i><div class="pie-foto"><span class="mono">Render · Blender</span><span class="mono">004</span></div></div></a></article></li></ol></div>
   </div>
 </section>
 
@@ -585,16 +758,16 @@ html[data-l2k-quieto] .firma-nombre path,html[data-l2k-quieto] .firma-pie path{s
       <div class="pantalla" id="pantalla" aria-live="polite">
         <div class="pa-fila">
           <div class="pa-dato"><span class="mono">Canal</span><l2k-led id="pa-n" value="01" aria-hidden="true"></l2k-led></div>
-          <div class="pa-dato der"><span class="mono">Drops</span><l2k-led id="pa-c" value="02" aria-hidden="true"></l2k-led></div>
+          <div class="pa-dato der"><span class="mono">Drops</span><l2k-led id="pa-c" value="03" aria-hidden="true"></l2k-led></div>
         </div>
         <p class="pa-nom" id="pa-nom"></p>
       </div>
       <div class="chs" role="tablist" aria-label="Ramas">
-<button class="ch" role="tab" id="ch-software" aria-controls="cp-software" aria-selected="true" tabindex="0" data-n="01" data-c="02"><i class="ch-led" aria-hidden="true"></i><span class="mono ch-n">CH 1</span><span class="ch-nom">Software</span></button>
+<button class="ch" role="tab" id="ch-software" aria-controls="cp-software" aria-selected="true" tabindex="0" data-n="01" data-c="03"><i class="ch-led" aria-hidden="true"></i><span class="mono ch-n">CH 1</span><span class="ch-nom">Software</span></button>
 <button class="ch" role="tab" id="ch-ciber" aria-controls="cp-ciber" aria-selected="false" tabindex="-1" data-n="02" data-c="01"><i class="ch-led" aria-hidden="true"></i><span class="mono ch-n">CH 2</span><span class="ch-nom">Ciberseguridad</span></button>
 <div class="ch apagado" aria-disabled="true"><i class="ch-led" aria-hidden="true"></i><span class="mono ch-n">CH 3</span><span class="ch-nom">Robótica</span><span class="mono ch-pr">Lo siguiente</span></div>
       </div>
-<div class="cp" role="tabpanel" id="cp-software" aria-labelledby="ch-software"><span class="est"><i></i><span class="mono">En uso · 2 drops</span></span><p class="cp-txt">Aplicaciones, APIs y agentes de IA. De aquí salen kingdom-starter y kingdom-guard.</p><ol class="cp-lista"><li><a href="#drop-005"><span class="mono">005</span><span class="cp-nom">kingdom-starter</span><svg class="flecha" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"/></svg></a></li><li><a href="#drop-004"><span class="mono">004</span><span class="cp-nom">kingdom-guard</span><svg class="flecha" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"/></svg></a></li></ol></div>
+<div class="cp" role="tabpanel" id="cp-software" aria-labelledby="ch-software"><span class="est"><i></i><span class="mono">En uso · 3 drops</span></span><p class="cp-txt">Aplicaciones, APIs y agentes de IA. De aquí salen kingdom-starter y kingdom-guard.</p><ol class="cp-lista"><li><a href="#drop-000"><span class="mono">000</span><span class="cp-nom">Loi&#x27;s Kingdom</span><svg class="flecha" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"/></svg></a></li><li><a href="#drop-005"><span class="mono">005</span><span class="cp-nom">kingdom-starter</span><svg class="flecha" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"/></svg></a></li><li><a href="#drop-004"><span class="mono">004</span><span class="cp-nom">kingdom-guard</span><svg class="flecha" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"/></svg></a></li></ol></div>
 <div class="cp" role="tabpanel" id="cp-ciber" aria-labelledby="ch-ciber" hidden><span class="est"><i></i><span class="mono">En formación · 1 drop</span></span><p class="cp-txt">Me sigo formando. En código, de momento, frenos: kingdom-guard frena errores, no ataques.</p><ol class="cp-lista"><li><a href="#drop-004"><span class="mono">004</span><span class="cp-nom">kingdom-guard</span><svg class="flecha" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"/></svg></a></li></ol></div>
     </div>
   </div>
@@ -646,7 +819,7 @@ html[data-l2k-quieto] .firma-nombre path,html[data-l2k-quieto] .firma-pie path{s
     <div class="tique" id="tique-30">
       <div class="tq tq-cab"><div><span>RESUMEN</span><span>LIO2K™</span></div></div>
       <div class="tq tq-raya" aria-hidden="true"><div>--------------------------------------------------</div></div>
-<div class="tq tq-fila"><div><b>Quién</b><span>Emilio &quot;Lio&quot; Serrano. Desarrollador full stack e ingeniero de plataformas de IA · Ciberseguridad.</span></div></div><div class="tq tq-fila"><div><b>Stack</b><span>PostgreSQL, Supabase, Deno, FastAPI, .NET 9 / C#, Vue 3, TypeScript, Vite, PWA, Agentes, MCP, RAG, Modelos locales, Claude Code, GitHub Actions, AWS, Permisos por fila, Mínimo privilegio, Auditoría, PHP, Java, Android, MySQL, WordPress.</span></div></div><div class="tq tq-fila"><div><b>Público</b><span><span class="nw">kingdom-starter</span>, <span class="nw">kingdom-guard</span>.</span></div></div><div class="tq tq-fila"><div><b>Ramas</b><span>Software, Ciberseguridad, Robótica.</span></div></div>
+<div class="tq tq-fila"><div><b>Quién</b><span>Emilio &quot;Lio&quot; Serrano. Desarrollador full stack e ingeniero de plataformas de IA · Ciberseguridad.</span></div></div><div class="tq tq-fila"><div><b>Stack</b><span>PostgreSQL, Supabase, Deno, FastAPI, .NET 9 / C#, Vue 3, TypeScript, Vite, PWA, Agentes, MCP, RAG, Modelos locales, Claude Code, GitHub Actions, AWS, Permisos por fila, Mínimo privilegio, Auditoría, PHP, Java, Android, MySQL, WordPress.</span></div></div><div class="tq tq-fila"><div><b>Público</b><span><span class="nw">Loi&#x27;s Kingdom</span>, <span class="nw">kingdom-starter</span>, <span class="nw">kingdom-guard</span>.</span></div></div><div class="tq tq-fila"><div><b>Ramas</b><span>Software, Ciberseguridad, Robótica.</span></div></div>
       <div class="tq tq-raya" aria-hidden="true"><div>--------------------------------------------------</div></div>
       <div class="tq tq-barras" aria-hidden="true"><div><span class="cb" data-code="github.com/Lio2K"></span><code>github.com/Lio2K</code></div></div>
     </div>
@@ -656,6 +829,11 @@ html[data-l2k-quieto] .firma-nombre path,html[data-l2k-quieto] .firma-pie path{s
     <a class="boton claro" href="https://github.com/Lio2K" rel="noopener">Abrir GitHub<svg class="flecha" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"/></svg></a>
   </div>
 </div>
+
+<div class="velo-ficha" id="velo-ficha" aria-hidden="true"></div>
+<article class="ficha" id="f-kingdom" data-ficha="kingdom" role="dialog" aria-modal="true" aria-labelledby="ft-kingdom" hidden><div class="fi-barra"><a class="fi-atras" href="#drops" data-cierra><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><span>Proyectos</span></a><span class="mono fi-barra-t" aria-hidden="true">Loi&#x27;s Kingdom</span><button class="cerrar" type="button" data-cierra aria-label="Cerrar la ficha"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button></div><div class="fi-scroll"><div class="fi-cab"><span class="fi-origen"><i class="via via--raiz" aria-hidden="true"></i><span class="mono">Proyecto principal</span></span><div class="d-num"><l2k-led value="000" aria-hidden="true"></l2k-led><span class="d-tag d-tag--privado"><i></i><span class="mono">Privado</span></span></div><h2 class="fi-nombre" id="ft-kingdom">Loi&#x27;s Kingdom</h2><p class="fi-lema">Mi equipo de agentes de IA, con una ciudad pixel art como interfaz.</p><ul class="fi-cifras"><li><span class="mono">Días</span><span class="val"><l2k-led value="9" aria-label="9"></l2k-led></span><span class="fi-src">en marcha, del 08.12 al 16.12.26</span></li><li><span class="mono">Commits</span><span class="val"><l2k-led value="2105" aria-label="2105"></l2k-led></span><span class="fi-src">en esos 9 días</span></li></ul></div><div class="fi-galeria"><div class="fi-pista" tabindex="0" aria-label="Galería de Loi&#x27;s Kingdom, 3 imágenes"><figure class="fi-fig fi-fig--fija" data-i="1"><picture><img class="pixel" src="img/f-kingdom-1.png" alt="Pixel art del castillo de Loi visto desde arriba: dos filas de salas, una por rol, con mesas y agentes andando por los pasillos" loading="lazy" decoding="async"></picture><figcaption><span class="mono">01/03</span>El castillo: cada sala es un rol y cada personaje, un agente</figcaption></figure><figure class="fi-fig fi-fig--fija" data-i="2"><div class="fi-pieza fi-piezas" role="img" aria-label="Etiqueta de inventario del Kingdom (000, privado), cinta Dymo «Frenos activos» y Loi pequeño en puntos LED"><div class="lienzo" aria-hidden="true"><l2k-inventory class="pz" sn="000" code="LOI-KINGDOM" kind="Privado" style="--x:34%;--y:42%;--r:-4deg;--dx:30%;--dy:46%;--dr:-4deg"></l2k-inventory><l2k-dymo class="pz" text="Frenos activos" style="--x:62%;--y:78%;--r:3deg;--dx:66%;--dy:76%;--dr:2deg"></l2k-dymo><l2k-loi class="pz" variante="mini" style="--x:76%;--y:34%;--r:0deg;--dx:74%;--dy:38%;--dr:0deg"></l2k-loi></div></div><figcaption><span class="mono">02/03</span>Su placa de inventario, con las piezas de la marca</figcaption></figure><figure class="fi-fig fi-fig--fija" data-i="3"><div class="fi-pieza" role="img" aria-label="Loi dibujado en puntos LED blancos con un piloto rojo en el casco"><l2k-loi variante="busto" aria-hidden="true"></l2k-loi></div><figcaption><span class="mono">03/03</span>Loi en puntos LED, la cara del director</figcaption></figure></div><div class="fi-gnav"><button class="fi-gb" type="button" data-dir="-1" aria-label="Imagen anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><button class="fi-gb" type="button" data-dir="1" aria-label="Imagen siguiente"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></div></div><div class="fi-ramas"><span class="mono fi-ramas-t">Ramas públicas</span><ol><li><a href="#kingdom-starter"><i class="via" aria-hidden="true"></i><l2k-led value="005" aria-hidden="true"></l2k-led><span class="fr-txt"><b>kingdom-starter</b><span>La plantilla pública que saqué del Kingdom.</span></span><svg class="flecha" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"/></svg></a></li><li><a href="#kingdom-guard"><i class="via" aria-hidden="true"></i><l2k-led value="004" aria-hidden="true"></l2k-led><span class="fr-txt"><b>kingdom-guard</b><span>Los frenos del Kingdom, en un plugin que cualquiera puede instalar.</span></span><svg class="flecha" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"/></svg></a></li></ol></div><div class="fi-secs"><section class="fi-sec"><h3><span class="mono">01</span>Qué es</h3><div class="fi-cuerpo"><p>Mi sistema personal de agentes de IA. No es un chat: es un equipo. Loi, el director, recibe lo que le pido, lo parte en tareas y se las da a agentes con un rol cada uno: líder de proyecto, diseñador, crítico, investigador, guardias, auditor…</p><p>La interfaz es una ciudad en pixel art: cada proyecto es un edificio y cada agente, un personaje que trabaja en su sala. Lo manejo desde el móvil.</p></div></section><section class="fi-sec"><h3><span class="mono">02</span>Qué problema resuelve</h3><div class="fi-cuerpo"><p>Un agente de IA solo hace mucho, pero se equivoca con seguridad y nadie le lleva la contraria. Yo quería encargar trabajo de verdad sin revisarlo línea a línea: que otro agente lo juzgue, que lo prohibido no pueda pasar y que cada error se convierta en una regla.</p></div></section><section class="fi-sec"><h3><span class="mono">03</span>Cómo funciona</h3><div class="fi-cuerpo"><ol class="fi-flujo" aria-label="Cómo fluye una tarea"><li style="--k:0"><i class="fl-led" aria-hidden="true"></i><span class="mono">01</span><b>Yo</b><span>Le pido algo desde el móvil, en una frase.</span></li><li style="--k:1"><i class="fl-led" aria-hidden="true"></i><span class="mono">02</span><b>Loi</b><span>El director lo convierte en tareas con su rol, sus rutas y su tope.</span></li><li style="--k:2"><i class="fl-led" aria-hidden="true"></i><span class="mono">03</span><b>Cola</b><span>Las tareas esperan turno; varias corren a la vez.</span></li><li style="--k:3"><i class="fl-led" aria-hidden="true"></i><span class="mono">04</span><b>Agentes</b><span>Cada rol trabaja con su ficha y solo toca sus rutas.</span></li><li style="--k:4"><i class="fl-led" aria-hidden="true"></i><span class="mono">05</span><b>Frenos y crítico</b><span>Los guardias bloquean lo prohibido; el crítico suspende por defecto.</span></li><li style="--k:5"><i class="fl-led" aria-hidden="true"></i><span class="mono">06</span><b>Entrega</b><span>Commit, informe corto y aviso en el móvil.</span></li></ol><ul class="fi-puntos"><li><b>Autocuración</b><span>Si un agente repite un error, el auditor le refuerza las instrucciones, le cambia de modelo o lo jubila.</span></li><li><b>Lecciones</b><span>Cada fallo deja una línea escrita que leen todos los agentes antes de empezar.</span></li></ul></div></section><section class="fi-sec"><h3><span class="mono">04</span>Qué he aprendido</h3><div class="fi-cuerpo"><ul class="fi-puntos"><li><b>Nadie se revisa bien a sí mismo</b><span>Funciona mejor un crítico aparte que suspende por defecto y solo aprueba con pruebas.</span></li><li><b>Una regla escrita se olvida; un freno, no</b><span>Lo que importa acaba en código que bloquea, no en instrucciones.</span></li><li><b>Cada tarea, con tope</b><span>Un agente con dudas puede gastar sin avanzar: el tope por tarea lo corta.</span></li><li><b>Lo que sirve a otros, se publica</b><span>Así nacieron sus dos ramas: la plantilla y los frenos.</span></li></ul></div></section><section class="fi-sec"><h3><span class="mono">05</span>Tecnologías</h3><div class="fi-cuerpo"><p>Python, JavaScript, Claude Code (agentes, subagentes y hooks), Git, canvas para el pixel art y una web instalable en el móvil.</p></div></section></div><div class="fi-pie"><p class="fi-privado"><i class="l2k-ledpt" aria-hidden="true"></i><span class="mono">Repositorio privado: aquí se cuenta qué es, sin código</span></p></div></div></article>
+<article class="ficha" id="f-kingdom-starter" data-ficha="kingdom-starter" role="dialog" aria-modal="true" aria-labelledby="ft-kingdom-starter" hidden><div class="fi-barra"><a class="fi-atras" href="#drops" data-cierra><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><span>Proyectos</span></a><span class="mono fi-barra-t" aria-hidden="true">kingdom-starter</span><button class="cerrar" type="button" data-cierra aria-label="Cerrar la ficha"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button></div><div class="fi-scroll"><div class="fi-cab"><a class="fi-origen" href="#kingdom"><i class="via" aria-hidden="true"></i><span class="mono">Rama de</span><b>Loi&#x27;s Kingdom</b></a><div class="d-num"><l2k-led value="005" aria-hidden="true"></l2k-led><span class="d-tag d-tag--publico"><i></i><span class="mono">Público</span></span></div><h2 class="fi-nombre" id="ft-kingdom-starter">kingdom-starter</h2><p class="fi-lema">La plantilla pública que saqué del Kingdom.</p><ul class="fi-cifras"><li><span class="mono">Pruebas</span><span class="val"><l2k-led value="119" aria-label="119 de 119"></l2k-led><small>/119</small></span><span class="fi-src">unittest, en verde</span></li><li><span class="mono">Dependencias</span><span class="val"><l2k-led value="0" aria-label="0"></l2k-led></span><span class="fi-src">solo la biblioteca estándar</span></li></ul></div><div class="fi-galeria"><div class="fi-pista" tabindex="0" aria-label="Galería de kingdom-starter, 4 imágenes"><figure class="fi-fig" data-i="1"><picture><source media="(max-width:600px)" srcset="img/f-kingdom-starter-1-movil.webp"><img src="img/f-kingdom-starter-1.webp" alt="Terminal animada y simulada: el instalador, las cuatro preguntas, la cola trabajando con un LED rojo en la tarea en marcha, la lección de un guardia y el modo noche" loading="lazy" decoding="async"></picture><figcaption><span class="mono">01/04</span>La demo, simulada y sin gastar tokens</figcaption></figure><figure class="fi-fig" data-i="2"><picture><source media="(max-width:600px)" srcset="img/f-kingdom-starter-2-movil.webp"><img src="img/f-kingdom-starter-2.webp" alt="Tres pilares numerados en puntos: 01 Autocustomizable, 02 Autodidacta, 03 Autónomo" loading="lazy" decoding="async"></picture><figcaption><span class="mono">02/04</span>Los tres pilares</figcaption></figure><figure class="fi-fig" data-i="3"><picture><source media="(max-width:600px)" srcset="img/f-kingdom-starter-3-movil.webp"><img src="img/f-kingdom-starter-3.webp" alt="Dos caminos en dos paneles: A, de cero, con cuatro preguntas; B, ya tengo algo, integrar pieza a pieza" loading="lazy" decoding="async"></picture><figcaption><span class="mono">03/04</span>Dos caminos: de cero o con lo que ya tienes</figcaption></figure><figure class="fi-fig" data-i="4"><picture><source media="(max-width:600px)" srcset="img/f-kingdom-starter-4-movil.webp"><img src="img/f-kingdom-starter-4.webp" alt="Modo noche: trabaja hasta las 08:00 en un reloj LED y deja el tique del resumen de la mañana" loading="lazy" decoding="async"></picture><figcaption><span class="mono">04/04</span>Modo noche y resumen de la mañana</figcaption></figure></div><div class="fi-gnav"><button class="fi-gb" type="button" data-dir="-1" aria-label="Imagen anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><button class="fi-gb" type="button" data-dir="1" aria-label="Imagen siguiente"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></div></div><div class="fi-secs"><section class="fi-sec"><h3><span class="mono">01</span>Qué es</h3><div class="fi-cuerpo"><p>Una plantilla para montar tu propio equipo de agentes de Claude Code: investiga, construye, se revisa y aprende de sus errores. Es lo que me funcionó en el Kingdom, sin nada mío dentro.</p><p>No hace falta programar: se instala con doble clic, hace cuatro preguntas y se maneja desde una web que se abre sola.</p></div></section><section class="fi-sec"><h3><span class="mono">02</span>Qué problema resuelve</h3><div class="fi-cuerpo"><p>Montar un equipo de agentes desde cero me llevó semanas de prueba y error. La plantilla trae ya los roles, la cola, los frenos, los guardias y las lecciones, para empezar de cero o para adoptar tus repos y tus agentes sin moverlos.</p></div></section><section class="fi-sec"><h3><span class="mono">03</span>Cómo funciona</h3><div class="fi-cuerpo"><ul class="fi-puntos"><li><b>Autocustomizable</b><span>El rey observa cómo se usa y propone cambios: crear un ayudante, pasar un rol a otro modelo, bajar un tope. Nada cambia sin tu sí.</span></li><li><b>Autodidacta</b><span>Cada falta se vuelve una lección y lo que funcionó va al playbook. Cada cambio se mide y se deshace si empeora.</span></li><li><b>Autónomo</b><span>Con la cola vacía, el rey encarga el siguiente paso. El modo noche trabaja mientras duermes y por la mañana deja un resumen.</span></li></ul></div></section><section class="fi-sec"><h3><span class="mono">04</span>Qué he aprendido</h3><div class="fi-cuerpo"><ul class="fi-puntos"><li><b>Instalar es el producto</b><span>Lo difícil no fue el código, sino que alguien sin terminal pudiera arrancarlo: el instalador lo comprueba todo y dice en llano qué falta.</span></li><li><b>Sacar lo mío me obligó a explicarlo</b><span>Separar lo personal de lo reutilizable me hizo escribir cada regla para que otro la entienda.</span></li></ul></div></section><section class="fi-sec"><h3><span class="mono">05</span>Tecnologías</h3><div class="fi-cuerpo"><p>Python 3.10+ (solo biblioteca estándar), Claude Code, Git y una web local para manejarlo. Licencia MIT.</p></div></section></div><div class="fi-pie"><a class="boton claro" href="https://github.com/Lio2K/kingdom-starter" rel="noopener">Ver el repositorio<svg class="flecha" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"/></svg></a></div></div></article>
+<article class="ficha" id="f-kingdom-guard" data-ficha="kingdom-guard" role="dialog" aria-modal="true" aria-labelledby="ft-kingdom-guard" hidden><div class="fi-barra"><a class="fi-atras" href="#drops" data-cierra><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><span>Proyectos</span></a><span class="mono fi-barra-t" aria-hidden="true">kingdom-guard</span><button class="cerrar" type="button" data-cierra aria-label="Cerrar la ficha"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button></div><div class="fi-scroll"><div class="fi-cab"><a class="fi-origen" href="#kingdom"><i class="via" aria-hidden="true"></i><span class="mono">Rama de</span><b>Loi&#x27;s Kingdom</b></a><div class="d-num"><l2k-led value="004" aria-hidden="true"></l2k-led><span class="d-tag d-tag--publico"><i></i><span class="mono">Público</span></span></div><h2 class="fi-nombre" id="ft-kingdom-guard">kingdom-guard</h2><p class="fi-lema">Los frenos del Kingdom, en un plugin que cualquiera puede instalar.</p><ul class="fi-cifras"><li><span class="mono">Pruebas</span><span class="val"><l2k-led value="32" aria-label="32 de 32"></l2k-led><small>/32</small></span><span class="fi-src">unittest, en verde</span></li><li><span class="mono">Reglas</span><span class="val"><l2k-led value="6" aria-label="6"></l2k-led></span><span class="fi-src">activas por defecto</span></li></ul></div><div class="fi-galeria"><div class="fi-pista" tabindex="0" aria-label="Galería de kingdom-guard, 3 imágenes"><figure class="fi-fig" data-i="1"><picture><img src="img/f-kingdom-guard-1.webp" alt="Render de las etiquetas de kingdom-guard: inventario v0.1.3 con código de barras, sello QC PASSED 32/32 y cinta Dymo" loading="lazy" decoding="async"></picture><figcaption><span class="mono">01/03</span>Render · Blender</figcaption></figure><figure class="fi-fig" data-i="2"><picture><img src="img/f-kingdom-guard-2.svg" alt="Demo en terminal: cuatro órdenes peligrosas bloqueadas y el commit dentro de sus rutas, permitido" loading="lazy" decoding="async"></picture><figcaption><span class="mono">02/03</span>La demo: el mismo commit, antes y después</figcaption></figure><figure class="fi-fig" data-i="3"><picture><img src="img/f-kingdom-guard-3.png" alt="Cabecera de kingdom-guard en GitHub" loading="lazy" decoding="async"></picture><figcaption><span class="mono">03/03</span>Cabecera del repositorio</figcaption></figure></div><div class="fi-gnav"><button class="fi-gb" type="button" data-dir="-1" aria-label="Imagen anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><button class="fi-gb" type="button" data-dir="1" aria-label="Imagen siguiente"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></div></div><div class="fi-secs"><section class="fi-sec"><h3><span class="mono">01</span>Qué es</h3><div class="fi-cuerpo"><p>Un hook de Claude Code que se ejecuta antes de cada acción de un agente y bloquea las que no deben pasar, explicándole al agente por qué. Son los frenos que uso en el Kingdom, sacados a un plugin.</p></div></section><section class="fi-sec"><h3><span class="mono">02</span>Qué problema resuelve</h3><div class="fi-cuerpo"><p>Los agentes lo añaden todo de golpe y suben un fichero de claves, commitean el trabajo a medias de un compañero, cambian de rama o escriben fuera del repo. Cuando varios trabajan a la vez sobre el mismo repositorio, eso pasa cada día.</p></div></section><section class="fi-sec"><h3><span class="mono">03</span>Cómo funciona</h3><div class="fi-cuerpo"><ul class="fi-puntos"><li><b>Seis reglas</b><span>Añadir todo de golpe, commits fuera de las rutas de la tarea, cambios de rama, leer secretos, escribir fuera del repo y pasarse del tope de gasto. Todas se pueden apagar.</span></li><li><b>Una cola mínima</b><span>Cada tarea declara sus rutas y el freno las hace cumplir en cada commit.</span></li><li><b>Sin red</b><span>Python estándar, sin dependencias ni telemetría. Se instala como plugin o con un script que guarda copia de tu configuración.</span></li></ul></div></section><section class="fi-sec"><h3><span class="mono">04</span>Qué he aprendido</h3><div class="fi-cuerpo"><ul class="fi-puntos"><li><b>Frena errores, no ataques</b><span>Lo digo en el propio README: protege de despistes de un agente, no de alguien que quiere romperlo.</span></li><li><b>Un mensaje claro vale más que el bloqueo</b><span>Si el freno explica qué hacer en su lugar, el agente se corrige solo y sigue.</span></li></ul></div></section><section class="fi-sec"><h3><span class="mono">05</span>Tecnologías</h3><div class="fi-cuerpo"><p>Python estándar, hooks PreToolUse de Claude Code, plugin del marketplace de Claude Code y Git. Licencia MIT.</p></div></section></div><div class="fi-pie"><a class="boton claro" href="https://github.com/Lio2K/kingdom-guard" rel="noopener">Ver el repositorio<svg class="flecha" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"/></svg></a></div></div></article>
 
 <script>/* Lio2K · kit de piezas v1.1.0 · sin dependencias.
    Cada pieza es un elemento propio (<l2k-…>) que se pinta solo con sus atributos.
@@ -1277,6 +1455,54 @@ tir.addEventListener('pointermove',e=>{if(y0===null)return;hoja.style.setPropert
 const suelta=e=>{if(y0===null)return;const dy=e.clientY-y0;y0=null;hoja.classList.remove('arrastrando');if(dy>90)cierra();else hoja.style.setProperty('--arrastre','0px')};
 tir.addEventListener('pointerup',suelta);tir.addEventListener('pointercancel',suelta);
 if(/[?&]hoja/.test(location.search))setTimeout(abre,Q?0:900);
+/* ── árbol: la traza se dibuja al verse; el pulso baja hasta la última rama ── */
+$$('.arbol').forEach(a=>{const r=a.querySelector('.ramas'),u=a.querySelector('.rama:last-child'),p=document.createElement('i');
+  p.className='pulso';p.setAttribute('aria-hidden','true');r.prepend(p);
+  const fin=()=>p.style.setProperty('--fin',(u.offsetTop+parseFloat(getComputedStyle(a).getPropertyValue('--yh'))-4)+'px');fin();addEventListener('resize',fin,{passive:true});
+  Q?a.classList.add('on'):io.observe(a)});
+
+/* ── fichas de proyecto: #<id> en la URL, atrás del navegador, Esc y foco dentro ── */
+const fichas=new Map($$('.ficha').map(f=>[f.dataset.ficha,f])), titulo0=document.title;
+let actual=null, origenFoco=null, capa=70;
+const nombreDe=id=>{const f=fichas.get(id);return f?f.querySelector('.fi-nombre').textContent:''};
+function pila(){return (history.state&&history.state.pila)||[]}
+function ocultaFicha(f){f.classList.remove('abierta');const fin=()=>{if(!f.classList.contains('abierta'))f.hidden=true};Q?fin():setTimeout(fin,520)}
+function muestraFicha(id){const f=fichas.get(id);
+  if(actual===f)return;
+  if(!actual){origenFoco=document.activeElement;raiz.classList.add('ficha-abierta');document.body.style.overflow='hidden'}
+  const antes=actual;actual=f;f.style.zIndex=++capa;f.hidden=false;
+  const sc=f.querySelector('.fi-scroll');sc.scrollTop=0;f.classList.remove('bajada');void f.offsetWidth;f.classList.add('abierta');
+  if(antes)setTimeout(()=>{if(actual!==antes)ocultaFicha(antes)},Q?0:480);
+  const p=pila(),at=f.querySelector('.fi-atras span');at.textContent=p.length>1?nombreDe(p[p.length-2]):'Proyectos';
+  const fl=f.querySelector('.fi-flujo');if(fl){fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on')}
+  $$('.rama').forEach(r=>r.classList.toggle('viva',!!r.querySelector(`[data-abre="${id}"]`)));
+  document.title=nombreDe(id)+' · '+titulo0;
+  setTimeout(()=>f.querySelector('.fi-atras').focus({preventScroll:true}),Q?0:90);}
+function cierraFicha(){if(!actual)return;const id=actual.dataset.ficha;ocultaFicha(actual);actual=null;
+  raiz.classList.remove('ficha-abierta');document.body.style.overflow='';document.title=titulo0;
+  const t=document.querySelector(`.drop [data-abre="${id}"]`)||origenFoco;if(t&&t.focus)t.focus({preventScroll:!!origenFoco&&t===origenFoco});}
+function ruta(){const id=decodeURIComponent(location.hash.slice(1));fichas.has(id)?muestraFicha(id):cierraFicha()}
+function abreFicha(id){if(actual&&actual.dataset.ficha===id)return;history.pushState({pila:[...pila(),id]},'','#'+id);ruta()}
+const atras=()=>pila().length?history.back():(history.replaceState(null,'',location.pathname+location.search),ruta());
+const cierraTodo=()=>{const n=pila().length;n?history.go(-n):(history.replaceState(null,'',location.pathname+location.search),ruta())};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=decodeURIComponent(a.getAttribute('href').slice(1));
+  if(fichas.has(id)){e.preventDefault();abreFicha(id)}});
+$$('.fi-atras').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();atras()}));
+$$('.ficha button.cerrar').forEach(b=>b.addEventListener('click',cierraTodo));
+$('#velo-ficha').addEventListener('click',cierraTodo);
+addEventListener('popstate',ruta);addEventListener('hashchange',ruta);
+addEventListener('keydown',e=>{if(!actual)return;
+  if(e.key==='Escape'){e.preventDefault();cierraTodo()}
+  if(e.key==='Tab'){const f=[...actual.querySelectorAll('a[href],button:not(:disabled),[tabindex="0"]')].filter(x=>x.offsetParent);const a=f[0],z=f[f.length-1];
+    if(!actual.contains(document.activeElement)){e.preventDefault();a.focus()}
+    else if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+fichas.forEach(f=>{const sc=f.querySelector('.fi-scroll');sc.addEventListener('scroll',()=>f.classList.toggle('bajada',sc.scrollTop>150),{passive:true});
+  const pi=f.querySelector('.fi-pista'),bs=f.querySelectorAll('.fi-gb');if(!pi||!bs.length)return;
+  const est=()=>{bs[0].disabled=pi.scrollLeft<8;bs[1].disabled=pi.scrollLeft>pi.scrollWidth-pi.clientWidth-8};
+  bs.forEach(b=>b.addEventListener('click',()=>{pi.scrollBy({left:+b.dataset.dir*pi.querySelector('.fi-fig').offsetWidth,behavior:Q?'auto':'smooth'})}));
+  pi.addEventListener('scroll',est,{passive:true});new ResizeObserver(est).observe(pi);});
+/* enlace directo (#kingdom): se deja una entrada sin ficha debajo para que atrás y cerrar no saquen de la página */
+{const id=decodeURIComponent(location.hash.slice(1));if(fichas.has(id)){history.replaceState(null,'',location.pathname+location.search);history.pushState({pila:[id]},'','#'+id);ruta()}}
 })();
 </script>
 </body>
